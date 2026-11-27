@@ -5,6 +5,7 @@ import java.util.regex.Matcher
 class Encontrar {
     String texto
     List<String> acentuadas = []
+    List<String> frases_quarteto = []
     Map<String, Integer> frases_repetidas = [:]
 
     private processar_acentuadas(){

@@ -50,4 +50,21 @@ class EncontrarSpec extends Specification {
         "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse o último. Amou daquela vez como se fosse máquina."               | [:]
 
     }
+
+    def "frases de 4 palavras são encontradas"() {
+        when:
+        Encontrar encontrar = new Encontrar(texto)
+
+        then:
+        encontrar.frases_quarteto = resposta
+
+        where:
+        texto                                                                                                                                      | resposta
+        "Amou daquela vez como se fosse a última."                                                                                                 | []
+        "Deus lhe pague. Deus lhe pague MUITO."                                                                                                    | ["Deus lhe pague MUITO."]
+        "Deus lhe pague LEGAL. Deus lhe pague MUITO."                                                                                              | ["Deus lhe pague LEGAL.", "Deus lhe pague MUITO."]
+        "palavra palavra palavra palavra."                                                                                                         | []
+        "Sentou pra descansar como se fosse sábado. Comeu feijão com arroz. Como se fosse um príncipe. Sentou pra descansar como se fosse sábado." | ["Comeu feijão com arroz."]
+
+    }
 }
