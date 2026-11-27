@@ -48,6 +48,7 @@ class EncontrarSpec extends Specification {
         "Amou daquela vez como se fosse a última. Beijou sua mulher como se fosse a última. Amou daquela vez como se fosse a última."             | ["Amou daquela vez como se fosse a última.": 2]
         "Sentou pra descansar como se fosse sábado. Comeu feijão com arroz como se fosse um príncipe. Sentou pra descansar como se fosse sábado." | ["Sentou pra descansar como se fosse sábado.": 2]
         "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse o último. Amou daquela vez como se fosse máquina."               | [:]
+        "Áeus lhe pague. Áeus lhe pague."                                                                                                         | ["Áeus lhe pague.": 2]
 
     }
 
@@ -56,7 +57,7 @@ class EncontrarSpec extends Specification {
         Encontrar encontrar = new Encontrar(texto)
 
         then:
-        encontrar.frases_quarteto = resposta
+        encontrar.frases_quarteto == resposta
 
         where:
         texto                                                                                                                                      | resposta
