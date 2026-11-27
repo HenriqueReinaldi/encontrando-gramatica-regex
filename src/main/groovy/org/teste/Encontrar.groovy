@@ -1,5 +1,7 @@
 package org.teste
 
+import java.util.regex.Matcher
+
 class Encontrar {
     String texto
     List<String> acentuadas = []
@@ -12,12 +14,20 @@ class Encontrar {
     }
 
     private processar_frases_repetidas(){
+        String padrao_achar = /([A-Z]+[^.!?\n]+[.!?\n]+)(?=[\w\W]*?\1)/
 
+        List<String> repetidas = (texto =~ padrao_achar).collect{it[1]}
+        for (String frase : repetidas) {
+            String padrao_frase = /${frase}/
+            int quantia = (texto =~ padrao_frase).findAll().size()
+            frases_repetidas[frase] = quantia
+        }
     }
 
     Encontrar(String texto) {
         this.texto = texto + "\n"
 
         processar_acentuadas()
+        processar_frases_repetidas()
     }
 }

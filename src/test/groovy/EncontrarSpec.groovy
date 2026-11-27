@@ -28,18 +28,18 @@ class EncontrarSpec extends Specification {
         Encontrar encontrar = new Encontrar(texto)
 
         then:
-        encontrar.acentuadas == resposta
+        encontrar.frases_repetidas == resposta
 
         where:
         texto                                                                                                                                     | resposta
-        "palavra"                                                                                                                                 | []
-        "palavra palavra"                                                                                                                         | []
-        "Palavra Palavra"                                                                                                                         | []
-        "Palavra. Palavra."                                                                                                                       | ["Palavra": 2]
-        "Amou daquela vez como se fosse a última."                                                                                                | []
+        "palavra"                                                                                                                                 | [:]
+        "palavra palavra"                                                                                                                         | [:]
+        "Palavra Palavra"                                                                                                                         | [:]
+        "Palavra. Palavra."                                                                                                                       | ["Palavra.": 2]
+        "Amou daquela vez como se fosse a última."                                                                                                | [:]
         "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse a última."                                                       | ["Amou daquela vez como se fosse a última.": 2]
-        "Amou daquela vez como se fosse a última. Beijou sua mulher como se fosse a última."                                                      | []
-        "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse o último."                                                       | []
+        "Amou daquela vez como se fosse a última. Beijou sua mulher como se fosse a última."                                                      | [:]
+        "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse o último."                                                       | [:]
         "Subiu a construção como se fosse máquina. Subiu a construção como se fosse máquina."                                                     | ["Subiu a construção como se fosse máquina.": 2]
         "Sentou pra descansar como se fosse sábado. Sentou pra descansar como se fosse sábado."                                                   | ["Sentou pra descansar como se fosse sábado.": 2]
         "E tropeçou no céu como se fosse um bêbado. E tropeçou no céu como se fosse um bêbado."                                                   | ["E tropeçou no céu como se fosse um bêbado.": 2]
@@ -47,7 +47,7 @@ class EncontrarSpec extends Specification {
         "Deus lhe pague. Deus lhe pague. Deus lhe pague."                                                                                         | ["Deus lhe pague.": 3]
         "Amou daquela vez como se fosse a última. Beijou sua mulher como se fosse a última. Amou daquela vez como se fosse a última."             | ["Amou daquela vez como se fosse a última.": 2]
         "Sentou pra descansar como se fosse sábado. Comeu feijão com arroz como se fosse um príncipe. Sentou pra descansar como se fosse sábado." | ["Sentou pra descansar como se fosse sábado.": 2]
-        "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse o último. Amou daquela vez como se fosse máquina."               | []
+        "Amou daquela vez como se fosse a última. Amou daquela vez como se fosse o último. Amou daquela vez como se fosse máquina."               | [:]
 
     }
 }
